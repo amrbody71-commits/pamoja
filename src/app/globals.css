@@ -1,0 +1,116 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-instrument);
+  --font-heading: var(--font-instrument);
+  --font-hand: var(--font-caveat);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  /* Pamoja palette: theatre scrubs and kanga cloth */
+  --color-canvas: #ebeeea;
+  --color-surface: #ffffff;
+  --color-ink: #0f1e1a;
+  --color-ink-2: #3c4a45;
+  --color-mute: #6e7c76;
+  --color-line: #dde3df;
+  --color-scrub: #174d42;
+  --color-scrub-2: #1f6a5a;
+  --color-scrub-50: #e3eeea;
+  --color-signal: #f4b53f;
+  --color-signal-50: #fdf1d8;
+  --color-flame: #e2483d;
+  --color-flame-50: #fbe4e1;
+  --color-leaf: #2e9e68;
+  --color-leaf-50: #e0f2e8;
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  --animate-rise: rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-flap: flap 0.5s cubic-bezier(0.3, 0.7, 0.2, 1) both;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes flap {
+  0% { transform: rotateX(90deg); opacity: 0.2; }
+  60% { transform: rotateX(-12deg); opacity: 1; }
+  100% { transform: rotateX(0); }
+}
+
+:root {
+  --background: #ebeeea;
+  --foreground: #0f1e1a;
+  --card: #ffffff;
+  --card-foreground: #0f1e1a;
+  --popover: #ffffff;
+  --popover-foreground: #0f1e1a;
+  --primary: #174d42;
+  --primary-foreground: #ffffff;
+  --secondary: #e3eeea;
+  --secondary-foreground: #174d42;
+  --muted: #f1f4f2;
+  --muted-foreground: #6e7c76;
+  --accent: #e3eeea;
+  --accent-foreground: #0f1e1a;
+  --destructive: #e2483d;
+  --border: #dde3df;
+  --input: #dde3df;
+  --ring: #1f6a5a;
+  --radius: 0.875rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "ss01", "cv11";
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+@layer utilities {
+  .tabular { font-variant-numeric: tabular-nums; }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .condensed { font-stretch: 78%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,11 @@
+# Keep notes, secrets and local files out of the upload (excluded by class).
+*.md
+.env
+.env.*
+*.py
+*.log
+notes/
+.next/
+node_modules/
+tsconfig.tsbuildinfo
+.vercel/
