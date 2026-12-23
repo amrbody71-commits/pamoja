@@ -91,5 +91,5 @@ This is a one-day prototype. It is unfit for use with real patients.
 
 ## Credits
 
-Built by Abdelrahman Shaaban with Abdulrahman Khafagi, a doctor who has worked in
-hospitals like these, at Build Circuit, London, 28 November 2026.
+Built by Abdelrahman Shaaban with Abdulrahman Khafagi at Build Circuit, London,
+28 November 2026.
